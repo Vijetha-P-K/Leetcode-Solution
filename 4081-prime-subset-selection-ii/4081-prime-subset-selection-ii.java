@@ -5,15 +5,18 @@ class Solution {
         boolean[] composite = new boolean[n + 1];
         List<Integer> primes = new ArrayList<>();
         for (int i = 2; i <= n; i++) {
-            if (composite[i]) continue;
+            if (composite[i])
+                continue;
             primes.add(i);
-            for (long j = (long) i * i; j <= n; j += i) composite[(int) j] = true;
+            for (long j = (long) i * i; j <= n; j += i)
+                composite[(int) j] = true;
         }
 
         int m = primes.size();
         final int INF = 1_000_000;
         int[][] dp = new int[m + 1][s + 1];
-        for (int[] row : dp) Arrays.fill(row, INF);
+        for (int[] row : dp)
+            Arrays.fill(row, INF);
         dp[m][0] = 0;
 
         for (int i = m - 1; i >= 0; i--) {
@@ -28,11 +31,15 @@ class Solution {
 
         int target = 0;
         for (int t = s; t >= 1; t--) {
-            if (dp[0][t] < INF) { target = t; break; }
+            if (dp[0][t] < INF) {
+                target = t;
+                break;
+            }
         }
 
         List<Integer> res = new ArrayList<>();
-        if (target == 0) return res;
+        if (target == 0)
+            return res;
 
         int T = target, i = 0, c = dp[0][target];
         while (T > 0) {
